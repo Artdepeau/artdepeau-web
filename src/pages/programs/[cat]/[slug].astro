@@ -1,0 +1,63 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Img from '../../../components/Img.astro';
+import programs from '../../../data/programs.json';
+import site from '../../../data/site.json';
+export function getStaticPaths() {
+  return programs.flatMap(c => c.programs.map(p => ({ params: { cat: c.slug, slug: p.slug }, props: { c, p } })));
+}
+const { c, p } = Astro.props;
+const keyWords = ['압출','앰플','SONO','아쿠아필','게리종','MTS','노블젝션','하이푸','필링','모공','진단','유산균','블랙헤드'];
+const isKey = s => keyWords.some(k => s.t.includes(k)) && !s.t.includes('진정 팩');
+const others = c.programs.filter(x => x.slug !== p.slug);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: p.name, serviceType: c.name, description: `${p.desc}. 효과: ${p.effects.join(', ')}. 관리시간 ${p.time}.`, provider: { '@id': site.url + '/#business' }, areaServed: '세종특별자치시', ...(p.price ? { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'KRW' } } : {}) },
+  { '@context': 'https://schema.org', '@type': 'HowTo', name: `${p.name} 관리 과정`, totalTime: p.time, step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.t, text: s.d })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: site.url }, { '@type': 'ListItem', position: 2, name: c.name, item: `${site.url}/programs/${c.slug}` }, { '@type': 'ListItem', position: 3, name: p.name, item: `${site.url}/programs/${c.slug}/${p.slug}` }] },
+];
+---
+<Base title={`${p.name} – 세종 ${c.name}`} description={`${p.name}: ${p.desc}. ${p.effects.join(', ')}에 도움. 관리시간 ${p.time}, ${p.priceText}. 세종 나성동 아르드뽀에스테틱.`} schema={schema} path={`/programs/${c.slug}/${p.slug}`}>
+  <section class="phero"><Img name={p.steps.find(isKey)?.img ?? c.img} alt="" eager /><div class="wrap">
+    <p class="crumb"><a href="/">Home</a> / <a href="/programs">Programs</a> / <a href={`/programs/${c.slug}`}>{c.name}</a></p>
+    <h1>{p.name}{p.member && <span class="badge" style="color:var(--gold2);border-color:var(--gold2)">연회원 전용</span>}</h1>
+    <p>{p.desc}</p>
+  </div></section>
+  <section>
+    <div class="wrap">
+      <p class="lead"><strong>{p.name}</strong> — {p.desc}. {p.effects.join(', ')}에 도움을 주는 {p.time} 관리이며, 비용은 {p.priceText}입니다.</p>
+      <dl class="facts">
+        <div><dt>TIME</dt><dd>{p.time}</dd></div>
+        <div><dt>PRICE</dt><dd>{p.priceText}</dd></div>
+        <div><dt>FOR</dt><dd style="font-size:16px">{c.for}</dd></div>
+      </dl>
+      <div class="chips">{p.effects.map(e => <span>✓ {e}</span>)}</div>
+    </div>
+  </section>
+  <section style="background:#fff;padding-top:clamp(60px,8vw,100px)">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2 class="sec">관리는 이렇게 진행돼요</h2>
+      <p class="muted">핵심 단계는 <span style="color:var(--gold)">KEY STEP</span>으로 표시했어요.</p>
+      <ol class="steps" style="list-style:none">
+        {p.steps.map((s, i) => (
+          <li class={`step rv ${isKey(s) ? 'key' : ''}`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{s.t}</h3><p>{s.d}</p></div>
+            {s.img ? <Img name={s.img} alt={s.t} sizes="(max-width:860px) 100vw, 280px" /> : <span></span>}
+          </li>
+        ))}
+      </ol>
+      <p class="muted" style="margin-top:20px">* 개인 피부 상태에 따라 과정과 효과가 다를 수 있습니다.</p>
+    </div>
+  </section>
+  {others.length > 0 && (
+    <section style="background:var(--ivory2)">
+      <div class="wrap">
+        <p class="eyebrow">More in {c.en}</p>
+        <h2 class="sec">함께 보면 좋은 관리</h2>
+        <div class="plist">{others.map(o => <a class="prow" href={`/programs/${c.slug}/${o.slug}`}><h3>{o.name}</h3><span class="d">{o.desc}</span><span class="t">{o.time}</span><span class="p">{o.priceText}</span><span class="ar">→</span></a>)}</div>
+      </div>
+    </section>
+  )}
+  <section class="cta dark"><Img name="lounge" alt="" /><div class="wrap"><p class="eyebrow">Reservation</p><h2>{p.name}, 상담부터 시작하세요</h2><a class="btn btn-gold" href={`tel:${site.phone}`}>전화 예약 {site.phone}</a></div></section>
+</Base>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="개인정보처리방침" description="아르드뽀에스테틱 웹사이트 개인정보처리방침." path="/privacy">
+  <section class="phero"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Privacy</p><h1>개인정보처리방침</h1></div></section>
+  <section><div class="wrap prose">
+    <h2>1. 수집하는 개인정보</h2>
+    <p>본 웹사이트는 회원가입, 온라인 예약 양식 등 개인정보를 직접 입력받는 기능을 운영하지 않습니다. 예약 및 상담은 전화 또는 네이버 플레이스를 통해 이루어집니다.</p>
+    <h2>2. 외부 서비스</h2>
+    <p>지도·영상 등 일부 콘텐츠는 네이버, 카카오, YouTube 등 외부 서비스로 연결되며, 해당 서비스의 개인정보처리방침이 적용됩니다.</p>
+    <h2>3. 문의처</h2>
+    <p>{site.name} · 대표 {site.owner} · {site.phone}</p>
+    <p class="muted">시행일: 2026년 12월</p>
+  </div></section>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import site from '../data/site.json';
+---
+<Base title="오시는 길 · 영업시간" description={`${site.address.full} (${site.address.landmark}). 평일 08:00–22:00, 토요일 08:00–20:00, 일요일·공휴일 휴무. 전화 ${site.phone}.`} path="/visit">
+  <section class="phero"><Img name="door" alt="" eager /><div class="wrap"><p class="crumb"><a href="/">Home</a> / Visit</p><h1>오시는 길</h1><p>{site.address.landmark}, 세종마루 건물 2층 211호</p></div></section>
+  <section>
+    <div class="wrap info-grid">
+      <dl>
+        <div><dt>ADDRESS</dt><dd>{site.address.full}<br /><span class="muted">{site.address.landmark} 세종마루 건물</span></dd></div>
+        <div><dt>HOURS</dt><dd>{site.hours.map(h => <span>{h.label} {h.open} – {h.close}<br /></span>)}<span class="muted">{site.hoursNote}</span></dd></div>
+        <div><dt>CALL</dt><dd><a href={`tel:${site.phone}`} style="font-family:var(--serif-ko);font-size:22px">{site.phone}</a></dd></div>
+        <div><dt>INFO</dt><dd>{site.amenities.join(' · ')}</dd></div>
+      </dl>
+      <div>
+        <div class="frame"><Img name="lounge" alt="아르드뽀에스테틱 라운지" /></div>
+        <div style="display:flex;gap:10px;margin-top:40px;flex-wrap:wrap">
+          <a class="btn btn-gold" href={site.naverPlace} target="_blank" rel="noopener">네이버 지도로 길찾기</a>
+          <a class="btn btn-line" href={`https://map.kakao.com/?q=${encodeURIComponent('아르드뽀에스테틱')}`} target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

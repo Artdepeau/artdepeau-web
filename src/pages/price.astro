@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import programs from '../data/programs.json';
+---
+<Base title="가격 안내" description="세종 아르드뽀에스테틱 전 프로그램 가격표. 여드름 압출 60,000원부터 하이푸 리프팅 300,000원까지 관리 시간과 비용을 한눈에 확인하세요." path="/price">
+  <section class="phero"><Img name="sign2" alt="" eager /><div class="wrap"><p class="crumb"><a href="/">Home</a> / Price</p><h1>가격 안내</h1><p>모든 프로그램의 관리 시간과 1회 비용입니다.</p></div></section>
+  <section>
+    <div class="wrap">
+      {programs.map(c => (
+        <div class="pcat">
+          <p class="eyebrow">{c.en}</p>
+          <h2 class="sec" style="font-size:28px">{c.name}</h2>
+          <table class="ptable">
+            <thead><tr><th>프로그램</th><th>시간</th><th style="text-align:right">비용</th></tr></thead>
+            <tbody>{c.programs.map(p => <tr><td><a href={`/programs/${c.slug}/${p.slug}`}>{p.name}</a>{p.member && <span class="badge">연회원</span>}</td><td>{p.time}</td><td class="pr">{p.priceText}</td></tr>)}</tbody>
+          </table>
+        </div>
+      ))}
+      <p class="muted" style="margin-top:40px">* 개인 피부 상태에 따라 효과가 다를 수 있습니다. · 환불은 <a href="/refund" style="text-decoration:underline">환불 규정</a>을 따릅니다.</p>
+    </div>
+  </section>
+</Base>
