@@ -18,3 +18,9 @@ npm run build    # dist/ 에 정적 파일 생성
 
 ## SEO 포함 사항
 페이지별 title·description·canonical, OG 이미지, JSON-LD(BeautySalon, Service, HowTo, FAQPage, BreadcrumbList), sitemap-index.xml, robots.txt, /llms.txt, 네이버 사이트 인증 메타.
+
+## 배포 (GitHub Pages + artdepeau.care)
+1. 저장소 Settings → Pages → Source: **GitHub Actions**
+2. `main`에 push하면 `.github/workflows/deploy.yml`이 자동 빌드·배포
+3. Settings → Pages → Custom domain: `artdepeau.care` 입력, **Enforce HTTPS** 체크
+4. 도메인 DNS: A 레코드 `@` → 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153, CNAME `www` → `artdepeau.github.io`
