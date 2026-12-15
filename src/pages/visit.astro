@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import site from '../data/site.json';
 ---
-<Base title="오시는 길 · 영업시간" description={`${site.address.full} (${site.address.landmark}). 평일 08:00–22:00, 토요일 08:00–20:00, 일요일·공휴일 휴무. 전화 ${site.phone}.`} path="/visit" image="/images/og-lounge.jpg" imageAlt="아르드뽀에스테틱 라운지">
+<Base title="오시는 길 · 영업시간" description={`${site.address.full} (${site.address.landmark}). 평일 10:00–22:00, 토요일 08:30–16:00, 일요일·공휴일 휴무. 전화 ${site.phone}.`} path="/visit" image="/images/og-lounge.jpg" imageAlt="아르드뽀에스테틱 라운지">
   <section class="phero"><Img name="door" alt="" eager /><div class="wrap"><p class="crumb"><a href="/">Home</a> / Visit</p><h1>오시는 길</h1><p>{site.address.landmark}, 세종마루 건물 2층 211호</p></div></section>
   <section>
     <div class="wrap info-grid">

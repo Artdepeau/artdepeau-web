@@ -7,7 +7,7 @@ import site from '../data/site.json';
   <section class="phero"><Img name="door" alt="" eager /><div class="wrap"><p class="crumb"><a href="/">Home</a> / About</p><h1><span class="en" style="display:block;color:var(--gold2);font-size:.6em">Art de Peau</span>피부의 예술</h1><p>Art de Peau는 프랑스어로 '피부의 예술'. 피부 한 장 한 장을 작품처럼 다룹니다.</p></div></section>
   <section>
     <div class="wrap split">
-      <div class="frame rv"><Img name="sign" alt="Art de Peau Esthétique 간판" /></div>
+      <figure class="m-owner rv"><Img name="owner" alt={`아르드뽀에스테틱 ${site.ownerTitle} ${site.owner}`} sizes="(max-width:860px) 100vw, 40vw" /><figcaption><span>Directrice</span>{site.ownerTitle} {site.owner}</figcaption></figure>
       <div class="rv">
         <p class="eyebrow">Our Story</p>
         <h2 class="sec">프랑스 감성의 우아함,<br />{site.experienceYears}년의 전문성</h2>
