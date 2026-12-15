@@ -12,34 +12,26 @@ const fromPrice = c => Math.min(...c.programs.map(p => p.price || Infinity));
 const won = n => (n === Infinity ? '' : `${(n / 10000).toLocaleString('ko-KR')}만원~`);
 const telSpaced = site.phone.replaceAll('-', ' ');
 ---
-<Base schema={[faqSchema]} path="/" theme="paper">
-  <!-- Cover: set like a magazine masthead, the real door film framed in the door's own arch -->
-  <section class="m-cover">
-    <div class="m-wrap m-cover-grid">
-      <div class="m-cover-copy">
-        <p class="m-label">Maison de soin · Sejong Naseong-dong</p>
-        <h1 class="m-h1">피부 본연의 빛을<br />되찾는 시간</h1>
-        <p class="m-body">프랑스 감성의 우아함과 {site.experienceYears}년 원장의 전문성. 세종 나성동 아르드뽀에스테틱에서 당신의 피부에 꼭 맞는 1:1 관리를 경험하세요.</p>
-        <div class="m-links">
-          <a class="m-link" href={`tel:${site.phone}`}>전화 예약 <span>{site.phone}</span></a>
-          <a class="m-link" href="/programs">관리 프로그램 보기</a>
-        </div>
+<Base schema={[faqSchema]} path="/" theme="cover">
+  <!-- Cover: full-bleed film of the real atelier, text set on it like a magazine cover -->
+  <section class="m-hero">
+    <video autoplay muted loop playsinline preload="metadata" poster="/video/hero-poster.jpg" aria-hidden="true"><source src="/video/hero.mp4" type="video/mp4" /></video>
+    <div class="m-wrap m-hero-in">
+      <p class="m-label">Maison de soin · Sejong Naseong-dong</p>
+      <h1 class="m-h1"><span>Art de Peau Esthétique</span>피부 본연의 빛을<br />되찾는 시간</h1>
+      <p class="m-body">프랑스 감성의 우아함과 {site.experienceYears}년 원장의 전문성. 세종 나성동 아르드뽀에스테틱에서 당신의 피부에 꼭 맞는 1:1 관리를 경험하세요.</p>
+      <div class="m-links">
+        <a class="m-link" href={`tel:${site.phone}`}>전화 예약 <span>{site.phone}</span></a>
+        <a class="m-link" href="/programs">관리 프로그램 보기</a>
       </div>
-      <figure class="m-cover-door">
-        <div class="m-archmask">
-          <video autoplay muted loop playsinline preload="metadata" poster="/video/hero-poster.jpg" aria-hidden="true"><source src="/video/hero.mp4" type="video/mp4" /></video>
-        </div>
-        <Arch cls="m-cover-arch" frame />
-        <figcaption class="m-cap">No. 01 — 아틀리에 한 바퀴, 세종마루 2층 211호</figcaption>
-      </figure>
-      <dl class="m-cover-facts">
-        <div><dt>Expérience</dt><dd><b>{site.experienceYears}</b>년</dd><p>원장이 상담부터 관리까지 직접</p></div>
-        <div><dt>Consultation</dt><dd><b>1:1</b></dd><p>예약제 프라이빗 케어</p></div>
-        <div><dt>Horaires</dt><dd>08—22</dd><p>평일 · 토 08—20</p></div>
+      <dl class="m-hero-facts">
+        <div><dt>Expérience</dt><dd><b>{site.experienceYears}</b>년 · 원장 직접 관리</dd></div>
+        <div><dt>Consultation</dt><dd><b>1:1</b> 예약제 프라이빗 케어</dd></div>
+        <div><dt>Horaires</dt><dd>평일 08—22 · 토 08—20</dd></div>
       </dl>
     </div>
-    <p class="m-wordmark" aria-hidden="true">Art de Peau <i>Esthétique</i></p>
   </section>
+  <p class="m-wordmark" aria-hidden="true">Art de Peau <i>Esthétique</i></p>
 
   <!-- I. Philosophie -->
   <section class="m-sec">
