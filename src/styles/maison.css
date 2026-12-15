@@ -282,3 +282,69 @@ section[style*="background:#fff"]{background:var(--paper)!important;border-top:1
 .t-cover .hdr.solid .hdr-burger span{background:var(--ink)}
 @media(max-width:700px){.m-hero{height:auto;min-height:100svh;padding-top:120px}.m-hero-facts{display:none}.m-hero .m-links{flex-direction:column;gap:14px;align-items:flex-start;margin-top:26px}.m-hero-in{padding-bottom:90px}}
 @media(min-width:701px){.m-hero-in{padding-bottom:clamp(36px,6vh,64px)}}
+
+/* ===== Type v2: modern premium. One clean grotesk for Latin, Pretendard for Korean, no italics ===== */
+:root{
+  --didone:'Hanken Grotesk','Pretendard Variable',Pretendard,system-ui,sans-serif;
+  --myeongjo:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
+  --serif-en:var(--didone); --serif-ko:var(--myeongjo);
+}
+i,em,.en,.crumb,.m-folio,.m-cap,.hdr-rdv,.m-carte-name i,.m-wordmark i,.m-principles span,.m-faq summary span,
+.m-cover-facts dt,.m-hero-facts dt,.m-hero .m-h1 span,.facts dt,.ptable th,.info-grid dt,.step.key h3::after,.prow .t,.ftr h3,.pillar .no{font-style:normal!important}
+/* headings: light, tight Korean sans */
+h1,h2,h3,.m-h1,.m-h2,.m-statement,.phero h1,h2.sec{font-family:var(--myeongjo);font-weight:300;letter-spacing:-.045em}
+.m-h1{font-weight:300;letter-spacing:-.05em}
+h3,.m-principles h3,.step h3,.pillar h3,.gloss dt{font-weight:500;letter-spacing:-.03em}
+.m-carte-name b,.prow h3,.m-faq summary,.faq summary,.ptable td:first-child,.review p,.m-quotes blockquote,.m-contact{font-family:var(--myeongjo);font-weight:400;letter-spacing:-.03em}
+.m-statement em{font-weight:400}
+/* Latin: small tracked caps for labels, light grotesk for numbers */
+.m-folio{font-family:var(--didone);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.m-folio span{font-family:var(--didone);font-weight:200;font-size:56px;letter-spacing:-.04em}
+.m-hero .m-h1 span,.phero h1 .en{font-family:var(--didone);font-size:13px!important;letter-spacing:.32em;text-transform:uppercase;font-weight:400;margin-bottom:18px}
+.m-cap{font-family:var(--sans);letter-spacing:.02em}
+.m-cap::first-letter{font-family:inherit}
+.crumb{font-family:var(--didone);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.hdr-rdv{font-family:var(--didone);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.m-carte-no,.m-principles span,.m-faq summary span,.step .n,.pillar .no{font-family:var(--didone);font-weight:200;letter-spacing:-.02em}
+.m-principles span,.m-faq summary span{font-size:15px;font-weight:400;letter-spacing:.1em}
+.m-carte-name i{font-family:var(--didone);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-top:6px}
+.m-carte-meta,.prow .p,.ptable td.pr,.m-link span{font-family:var(--didone);font-weight:300;letter-spacing:.02em}
+.prow .t{font-family:var(--sans);font-size:13px}
+.m-hero-facts dt,.m-cover-facts dt,.facts dt,.ptable th,.info-grid dt,.ftr h3{font-family:var(--didone);font-size:11px!important;letter-spacing:.22em;text-transform:uppercase!important;font-weight:400}
+.m-hero-facts dd b,.m-cover-facts dd,.m-cover-facts dd b,.facts dd{font-family:var(--didone);font-weight:200}
+.step.key h3::after{font-family:var(--didone);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+/* wordmark & big numbers: airy uppercase grotesk */
+.m-wordmark{font-family:var(--didone);font-weight:200;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(48px,9.6vw,168px);line-height:.9}
+.m-wordmark i{font-family:var(--didone);font-weight:300;font-size:.2em;letter-spacing:.5em;color:var(--champ);vertical-align:middle;margin-left:.6em}
+.m-tel{font-family:var(--didone);font-weight:200;letter-spacing:-.02em}
+.ftr-mark{font-family:var(--didone);font-weight:200;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(44px,10vw,170px)}
+.ftr h3{color:var(--champ2)}
+.btn::after,.m-link::after,.prow .ar,.m-faq summary::after,.faq summary::after{font-family:var(--didone);font-weight:300}
+@media(max-width:640px){.m-wordmark{font-size:13.5vw;line-height:.95}.m-wordmark i{display:block;margin:12px 0 0 .1em;font-size:12px}}
+@media(max-width:640px){.m-hero .m-h1 span{font-size:11px!important;letter-spacing:.2em}}
+
+/* ===== Type v3: fashion-editorial display (Italiana + Hahmlet) over a modern grotesk base ===== */
+:root{--display:'Italiana','Hahmlet',serif;--kdisplay:'Hahmlet','Pretendard Variable',Pretendard,serif;--label:'Hanken Grotesk','Pretendard Variable',Pretendard,sans-serif}
+/* Korean display: Hahmlet, light, tight */
+.m-h1,.m-h2,h2.sec,.phero h1,.m-statement,.m-hero .m-h1,.m-rdv .m-h2,.cta h2{font-family:var(--kdisplay);font-weight:300;letter-spacing:-.055em}
+.m-h1{font-size:clamp(42px,5.4vw,82px);line-height:1.16}
+.m-statement{font-weight:300;letter-spacing:-.045em}
+.m-statement em{font-weight:500;color:var(--champ)}
+.m-carte-name b,.m-faq summary,.m-quotes blockquote,.review p{font-family:var(--kdisplay);font-weight:300;letter-spacing:-.04em}
+.m-carte-name b{font-size:clamp(24px,2.4vw,34px)}
+.m-principles h3,.step h3,.pillar h3,.gloss dt,.prow h3{font-family:var(--kdisplay);font-weight:400;letter-spacing:-.04em}
+/* Latin display: Italiana for wordmark, folios, big numbers */
+.m-wordmark,.ftr-mark,.m-tel,.m-folio span,.step .n,.m-carte-no,.m-hero-facts dd b,.m-cover-facts dd,.facts dd,.m-carte-meta,.prow .p,.ptable td.pr{font-family:var(--display);font-weight:400}
+.m-wordmark{text-transform:none;letter-spacing:-.02em;font-size:clamp(64px,13vw,220px);line-height:.85}
+.m-wordmark i{font-family:var(--label);font-weight:400;font-size:13px;letter-spacing:.5em;text-transform:uppercase;vertical-align:.9em;margin-left:1.4em}
+.ftr-mark{text-transform:none;letter-spacing:-.02em;font-size:clamp(60px,14vw,230px)}
+.m-tel{letter-spacing:.02em}
+.m-folio span{font-size:64px;letter-spacing:0}
+.m-carte-no{font-size:30px}
+.step .n{font-size:58px}
+/* small labels stay modern: tracked grotesk caps */
+.m-folio,.crumb,.hdr-rdv,.m-hero .m-h1 span,.m-carte-name i,.m-hero-facts dt,.facts dt,.ptable th,.info-grid dt,.ftr h3,.m-label,.eyebrow{font-family:var(--label)}
+.m-hero .m-h1 span{color:#f3e3c3}
+@media(max-width:640px){.m-wordmark{font-size:23vw;line-height:.9}.m-wordmark i{display:block;margin:14px 0 0 .3em;font-size:11px;vertical-align:0}.m-h1{font-size:40px}}
+.m-hero .m-h1 em{font-style:normal;color:#f0d9a8;font-weight:400}
+.m-carte-meta,.prow .p,.ptable td.pr,.facts dd{font-family:var(--label);font-weight:300;letter-spacing:.01em}
