@@ -375,3 +375,14 @@ h3,.m-principles h3,.step h3,.pillar h3,.gloss dt{font-weight:500;letter-spacing
 .m-mq-who span{font-family:var(--label);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}
 @keyframes m-mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.m-mq-track{animation:none}.m-marquee{overflow-x:auto}}
+
+/* Review marquee v2: brick rows, same direction, soft cards */
+.m-marquee{gap:22px}
+.m-mq-row.brick{margin-left:calc(clamp(270px,24vw,330px) / -2)}
+.m-mq-track li{width:clamp(270px,24vw,330px);margin-right:22px;background:#fbf8f3;border:0;border-radius:14px;box-shadow:0 1px 0 rgba(26,25,22,.04),0 10px 30px -18px rgba(26,25,22,.18);padding:28px 30px 24px;gap:22px}
+.m-mq-text{font-size:15.5px;line-height:1.7;-webkit-line-clamp:2}
+.m-mq-who{border-top:0;padding-top:0;font-family:var(--label);font-size:12.5px;font-weight:500;color:var(--champ);justify-content:flex-start;gap:10px}
+.m-mq-who span{color:rgba(26,25,22,.45);letter-spacing:.04em;text-transform:none;font-size:11.5px}
+.m-reviews-pg{padding-top:clamp(56px,7vw,96px)!important}
+.m-reviews-pg .m-marquee{margin:0 0 clamp(56px,7vw,96px)}
+@media(max-width:700px){.m-mq-track li{width:250px;padding:22px 22px 18px}.m-mq-row.brick{margin-left:-125px}.m-mq-text{font-size:14.5px}}
