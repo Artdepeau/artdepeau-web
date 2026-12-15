@@ -347,3 +347,4 @@ h3,.m-principles h3,.step h3,.pillar h3,.gloss dt{font-weight:500;letter-spacing
 .m-hero .m-h1 span{color:#f3e3c3}
 @media(max-width:640px){.m-wordmark{font-size:23vw;line-height:.9}.m-wordmark i{display:block;margin:14px 0 0 .3em;font-size:11px;vertical-align:0}.m-h1{font-size:40px}}
 .m-hero .m-h1 em{font-style:normal;color:#f0d9a8;font-weight:400}
+.m-carte-meta,.prow .p,.ptable td.pr,.facts dd{font-family:var(--label);font-weight:300;letter-spacing:.01em}
