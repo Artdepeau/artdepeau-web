@@ -321,3 +321,4 @@ h3,.m-principles h3,.step h3,.pillar h3,.gloss dt{font-weight:500;letter-spacing
 .ftr h3{color:var(--champ2)}
 .btn::after,.m-link::after,.prow .ar,.m-faq summary::after,.faq summary::after{font-family:var(--didone);font-weight:300}
 @media(max-width:640px){.m-wordmark{font-size:13.5vw;line-height:.95}.m-wordmark i{display:block;margin:12px 0 0 .1em;font-size:12px}}
+@media(max-width:640px){.m-hero .m-h1 span{font-size:11px!important;letter-spacing:.2em}}
