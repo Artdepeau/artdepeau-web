@@ -5,4 +5,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   build: { format: 'directory' },
+  redirects: {
+    '/programs/acne-special/sono-probiotic': '/programs/acne-special/sono-calming',
+    '/programs/acne-special/probiotic-ampoule': '/programs/acne-special/pore-firming',
+  },
 });
