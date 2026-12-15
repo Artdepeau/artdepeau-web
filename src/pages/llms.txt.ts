@@ -5,7 +5,7 @@ export function GET() {
   L.push(`# ${site.name} (${site.nameEn})`, '', `> ${site.description}`, '');
   L.push('## 기본 정보', `- 주소: ${site.address.full} (${site.address.landmark})`, `- 전화: ${site.phone}`,
     ...site.hours.map(h => `- 영업시간 ${h.label}: ${h.open}–${h.close}`), `- ${site.hoursNote}`,
-    `- 대표: ${site.owner} (피부관리 경력 ${site.experienceYears}년 이상)`, `- 편의: ${site.amenities.join(', ')}`, `- 네이버 플레이스: ${site.naverPlace}`, '');
+    `- ${site.ownerTitle}: ${site.owner} (피부관리 경력 ${site.experienceYears}년 이상)`, `- 예약·문의: ${site.contactLabel} ${site.phone}`, `- 편의: ${site.amenities.join(', ')}`, `- 네이버 플레이스: ${site.naverPlace}`, '');
   for (const c of programs) {
     L.push(`## ${c.name}`, c.intro, '');
     for (const p of c.programs) L.push(`- [${p.name}](${site.url}/programs/${c.slug}/${p.slug}): ${p.desc}. 효과: ${p.effects.join(', ')}. 시간 ${p.time}. 비용 ${p.priceText}.`);

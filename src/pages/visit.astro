@@ -10,7 +10,7 @@ import site from '../data/site.json';
       <dl>
         <div><dt>ADDRESS</dt><dd>{site.address.full}<br /><span class="muted">{site.address.landmark} 세종마루 건물</span></dd></div>
         <div><dt>HOURS</dt><dd>{site.hours.map(h => <span>{h.label} {h.open} – {h.close}<br /></span>)}<span class="muted">{site.hoursNote}</span></dd></div>
-        <div><dt>CALL</dt><dd><a href={`tel:${site.phone}`} style="font-family:var(--serif-ko);font-size:22px">{site.phone}</a></dd></div>
+        <div><dt>CALL</dt><dd><a href={`tel:${site.phone}`} style="font-family:var(--serif-ko);font-size:22px">{site.phone}</a><br /><span class="muted">{site.contactLabel}</span></dd></div>
         <div><dt>INFO</dt><dd>{site.amenities.join(' · ')}</dd></div>
       </dl>
       <div>
