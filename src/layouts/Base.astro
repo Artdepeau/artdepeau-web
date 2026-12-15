@@ -30,7 +30,7 @@ const business = {
   currenciesAccepted: 'KRW',
   sameAs: [site.naverPlace, ...site.youtube.map(id => `https://www.youtube.com/watch?v=${id}`)],
   amenityFeature: site.amenities.map(a => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
-  hasOfferCatalog: { '@type': 'OfferCatalog', name: '관리 프로그램', itemListElement: programs.map(c => ({ '@type': 'OfferCatalog', name: c.name, itemListElement: c.programs.map(p => ({ '@type': 'Offer', url: `${site.url}/programs/${p.slug}`, ...(p.price ? { price: p.price, priceCurrency: 'KRW' } : {}), itemOffered: { '@type': 'Service', name: p.name, description: p.desc } })) })) },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: '관리 프로그램', itemListElement: programs.map(c => ({ '@type': 'OfferCatalog', name: c.name, itemListElement: c.programs.map(p => ({ '@type': 'Offer', url: `${site.url}/programs/${c.slug}/${p.slug}`, ...(p.price ? { price: p.price, priceCurrency: 'KRW' } : {}), itemOffered: { '@type': 'Service', name: p.name, description: p.desc } })) })) },
 };
 const website = {
   '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', url: site.url,
