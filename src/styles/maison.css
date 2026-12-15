@@ -348,3 +348,13 @@ h3,.m-principles h3,.step h3,.pillar h3,.gloss dt{font-weight:500;letter-spacing
 @media(max-width:640px){.m-wordmark{font-size:23vw;line-height:.9}.m-wordmark i{display:block;margin:14px 0 0 .3em;font-size:11px;vertical-align:0}.m-h1{font-size:40px}}
 .m-hero .m-h1 em{font-style:normal;color:#f0d9a8;font-weight:400}
 .m-carte-meta,.prow .p,.ptable td.pr,.facts dd{font-family:var(--label);font-weight:300;letter-spacing:.01em}
+
+/* Hero type v4 — English display headline, quiet Korean */
+.m-hero-over{font-family:var(--label);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#f3e3c3;margin:0 0 clamp(18px,3vh,30px);display:flex;align-items:center;gap:16px}
+.m-hero-over::before{content:'';width:42px;height:1px;background:currentColor;opacity:.7}
+.m-hero-title{margin:0;color:#fff;font-weight:400}
+.m-hero-title .en{display:block;font-family:var(--display);font-weight:400;font-size:clamp(64px,10.5vw,168px);line-height:.9;letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.22)}
+.m-hero-title .ko{display:block;font-family:var(--kdisplay);font-weight:300;font-size:clamp(15px,1.35vw,19px);letter-spacing:-.02em;color:#f3e3c3;margin-top:clamp(20px,3vh,30px)}
+.m-hero-sub{font-size:14px;line-height:1.8;color:rgba(239,232,220,.86);max-width:420px;margin:10px 0 0;letter-spacing:-.01em}
+.m-hero .m-links{margin-top:clamp(26px,4vh,40px)}
+@media(max-width:700px){.m-hero-title .en{font-size:clamp(58px,17vw,88px)}.m-hero-over{font-size:10px;letter-spacing:.32em}.m-hero-sub{font-size:13px}}
