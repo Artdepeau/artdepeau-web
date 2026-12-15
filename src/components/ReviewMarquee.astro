@@ -1,0 +1,28 @@
+---
+import reviews from '../data/reviews.json';
+const mask = (n = '') => {
+  const t = n.trim();
+  if (!t) return '고객';
+  if (/O|○|\*/.test(t.slice(1))) return t.replace(/\*/g, 'O');
+  return t[0] + 'OO';
+};
+const items = reviews.map(r => ({ who: mask(r.author) + '님', text: r.text }));
+const half = Math.ceil(items.length / 2);
+const rows = items.length > 8 ? [items.slice(0, half), items.slice(half)] : [items];
+---
+{items.length > 0 && (
+  <div class="m-marquee" aria-label="고객 후기">
+    {rows.map((row, i) => (
+      <div class={`m-mq-row ${i ? 'rev' : ''}`} style={`--dur:${Math.max(40, row.length * 7)}s`}>
+        <ul class="m-mq-track">
+          {[...row, ...row].map((r, j) => (
+            <li aria-hidden={j >= row.length ? 'true' : undefined}>
+              <p class="m-mq-text">“{r.text}”</p>
+              <p class="m-mq-who">{r.who}<span>Naver · 방문자 리뷰</span></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+)}

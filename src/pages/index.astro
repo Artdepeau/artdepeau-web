@@ -5,6 +5,7 @@ import Arch from '../components/Arch.astro';
 import site from '../data/site.json';
 import programs from '../data/programs.json';
 import reviews from '../data/reviews.json';
+import ReviewMarquee from '../components/ReviewMarquee.astro';
 const faq = programs.flatMap(c => c.faq).slice(0, 5);
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -100,7 +101,7 @@ const telSpaced = site.phone.replaceAll('-', ' ');
       <p class="m-folio"><span>IV.</span>Témoignages</p>
       <div>
         {reviews.length ? (
-          <div class="m-quotes">{reviews.slice(0, 3).map(r => <figure class="rv"><blockquote>{r.text}</blockquote><figcaption class="m-cap">{r.author} · {r.source}</figcaption></figure>)}</div>
+          <div class="rv"><h2 class="m-h2">고객님들의 이야기</h2><p class="m-body">네이버 플레이스에 남겨주신 실제 방문 후기입니다.</p><a class="m-link" href={site.naverReviews} target="_blank" rel="noopener">네이버 리뷰 전체 보기</a></div>
         ) : (
           <div class="rv">
             <h2 class="m-h2">고객님들의 이야기</h2>
@@ -110,6 +111,7 @@ const telSpaced = site.phone.replaceAll('-', ' ');
         )}
       </div>
     </div>
+    <ReviewMarquee />
   </section>
 
   <!-- V. Questions -->
