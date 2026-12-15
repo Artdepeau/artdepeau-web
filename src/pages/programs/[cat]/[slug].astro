@@ -16,8 +16,8 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: site.url }, { '@type': 'ListItem', position: 2, name: c.name, item: `${site.url}/programs/${c.slug}` }, { '@type': 'ListItem', position: 3, name: p.name, item: `${site.url}/programs/${c.slug}/${p.slug}` }] },
 ];
 ---
-<Base title={`${p.name} – 세종 ${c.name}`} description={`${p.name}: ${p.desc}. ${p.effects.join(', ')}에 도움. 관리시간 ${p.time}, ${p.priceText}. 세종 나성동 아르드뽀에스테틱.`} schema={schema} path={`/programs/${c.slug}/${p.slug}`}>
-  <section class="phero"><Img name={p.steps.find(isKey)?.img ?? c.img} alt="" eager /><div class="wrap">
+<Base title={`${p.name} – 세종 ${c.name}`} description={`${p.name}: ${p.desc}. ${p.effects.join(', ')}에 도움. 관리시간 ${p.time}, ${p.priceText}. 세종 나성동 아르드뽀에스테틱.`} image={`/images/og-${p.steps.slice(1).find(isKey)?.img ?? c.img}.jpg`} imageAlt={p.name} schema={schema} path={`/programs/${c.slug}/${p.slug}`}>
+  <section class="phero"><Img name={p.steps.slice(1).find(isKey)?.img ?? c.img} alt="" eager /><div class="wrap">
     <p class="crumb"><a href="/">Home</a> / <a href="/programs">Programs</a> / <a href={`/programs/${c.slug}`}>{c.name}</a></p>
     <h1>{p.name}{p.member && <span class="badge" style="color:var(--gold2);border-color:var(--gold2)">연회원 전용</span>}</h1>
     <p>{p.desc}</p>

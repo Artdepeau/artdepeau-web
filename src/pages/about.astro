@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import site from '../data/site.json';
 ---
-<Base title="브랜드 소개" description={`아르드뽀에스테틱(Art de Peau Esthétique)은 프랑스 감성과 ${site.experienceYears}년 경력 원장의 전문성이 어우러진 세종 나성동 고급 피부관리실입니다.`} path="/about">
+<Base title="브랜드 소개" description={`아르드뽀에스테틱(Art de Peau Esthétique)은 프랑스 감성과 ${site.experienceYears}년 경력 원장의 전문성이 어우러진 세종 나성동 고급 피부관리실입니다.`} path="/about" image="/images/og-sign.jpg" imageAlt="Art de Peau Esthétique 골드 간판">
   <section class="phero"><Img name="door" alt="" eager /><div class="wrap"><p class="crumb"><a href="/">Home</a> / About</p><h1><span class="en" style="display:block;color:var(--gold2);font-size:.6em">Art de Peau</span>피부의 예술</h1><p>Art de Peau는 프랑스어로 '피부의 예술'. 피부 한 장 한 장을 작품처럼 다룹니다.</p></div></section>
   <section>
     <div class="wrap split">

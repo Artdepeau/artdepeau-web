@@ -2,7 +2,7 @@
 import site from '../data/site.json';
 import programs from '../data/programs.json';
 import '../styles/global.css';
-const { title, description = site.description, image = '/images/og.jpg', schema = [], path = Astro.url.pathname } = Astro.props;
+const { title, description = site.description, image = '/images/og-door.jpg', imageAlt = '아르드뽀에스테틱 블랙 아치 입구', type = 'website', schema = [], path = Astro.url.pathname } = Astro.props;
 const fullTitle = title ? `${title} | 아르드뽀에스테틱` : '아르드뽀에스테틱 | 세종 나성동 피부관리 · 여드름 압출 전문';
 const canonical = new URL(path, site.url).href;
 const business = {
@@ -12,7 +12,7 @@ const business = {
   name: site.name,
   alternateName: site.nameEn,
   url: site.url,
-  image: site.url + '/images/og.jpg',
+  image: [site.url + '/images/og-door.jpg', site.url + '/images/og-lounge.jpg', site.url + '/images/og-room.jpg'],
   logo: site.url + '/images/logo-dark.png',
   telephone: site.phoneIntl,
   description: site.description,
@@ -21,9 +21,19 @@ const business = {
   openingHoursSpecification: site.hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.open, closes: h.close })),
   founder: { '@type': 'Person', name: site.owner, jobTitle: '원장', description: `피부관리 경력 ${site.experienceYears}년 이상` },
   hasMap: site.naverPlace,
+  areaServed: [{ '@type': 'City', name: '세종특별자치시' }, '나성동', '대전', '공주', '청주'],
+  knowsAbout: ['여드름 압출','트러블 케어','홍조 관리','수분 관리','모공 관리','하이푸 리프팅','MTS','스킨부스터','게리종 테라피','유산균 관리','알라딘필'],
+  keywords: '세종 피부관리, 세종 여드름관리, 나성동 피부관리, 세종 에스테틱, 세종 하이푸, 세종 모공관리, 세종 홍조관리, 여드름 압출',
+  paymentAccepted: '현금, 카드',
+  currenciesAccepted: 'KRW',
   sameAs: [site.naverPlace, ...site.youtube.map(id => `https://www.youtube.com/watch?v=${id}`)],
   amenityFeature: site.amenities.map(a => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
   hasOfferCatalog: { '@type': 'OfferCatalog', name: '관리 프로그램', itemListElement: programs.map(c => ({ '@type': 'OfferCatalog', name: c.name, itemListElement: c.programs.map(p => ({ '@type': 'Offer', url: `${site.url}/programs/${p.slug}`, ...(p.price ? { price: p.price, priceCurrency: 'KRW' } : {}), itemOffered: { '@type': 'Service', name: p.name, description: p.desc } })) })) },
+};
+const website = {
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', url: site.url,
+  name: site.name, alternateName: [site.nameEn, 'Art de Peau', '아르드뽀', '아르드뽀 에스테틱'], inLanguage: 'ko-KR',
+  publisher: { '@id': site.url + '/#business' },
 };
 const nav = [
   ['/about', '브랜드'], ['/programs', '관리 프로그램'], ['/price', '가격'], ['/reviews', '후기'], ['/visit', '오시는 길'],
@@ -39,20 +49,37 @@ const nav = [
   <link rel="canonical" href={canonical} />
   <meta name="naver-site-verification" content={site.naverSiteVerification} />
   <meta name="theme-color" content="#121212" />
-  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="keywords" content="세종 피부관리, 세종 여드름, 나성동 피부관리, 세종 에스테틱, 여드름 압출, 세종 하이푸, 세종 모공, 세종 홍조, 아르드뽀에스테틱" />
+  <meta name="author" content={site.name} />
+  <meta name="geo.region" content="KR-50" />
+  <meta name="geo.placename" content="세종특별자치시 나성동" />
+  <meta name="format-detection" content="telephone=yes" />
+  <link rel="alternate" hreflang="ko-KR" href={canonical} />
+  <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <meta property="og:type" content={type} />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL(image, site.url).href} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={new URL(image, site.url).href} />
   <link rel="icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@400;500&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  <script type="application/ld+json" set:html={JSON.stringify(website)} />
   {schema.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
 <body>
