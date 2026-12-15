@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import site from '../data/site.json';
 import reviews from '../data/reviews.json';
-const mask = (n = '') => (n.trim() ? n.trim()[0] + 'OO님' : '고객님');
+const mask = (n = '') => (n.trim() ? n.trim()[0].toUpperCase() + 'OO님' : '고객님');
 ---
 <Base title="고객 후기" description="세종 아르드뽀에스테틱 실제 방문 고객 후기. 네이버 플레이스 리뷰와 블로그 후기를 모아 보세요." path="/reviews" image="/images/og-lounge2.jpg">
   <section class="phero"><Img name="lounge" alt="" eager /><div class="wrap"><p class="crumb"><a href="/">Home</a> / Reviews</p><h1>고객 후기</h1><p>네이버 플레이스와 블로그에 남겨주신 실제 후기입니다.</p></div></section>

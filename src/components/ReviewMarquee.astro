@@ -3,8 +3,7 @@ import reviews from '../data/reviews.json';
 const mask = (n = '') => {
   const t = n.trim();
   if (!t) return '고객';
-  if (/O|○|\*/.test(t.slice(1))) return t.replace(/\*/g, 'O');
-  return t[0] + 'OO';
+  return t[0].toUpperCase() + 'OO';
 };
 const items = reviews.map(r => ({ who: mask(r.author) + '님', text: r.text }));
 const half = Math.ceil(items.length / 2);
