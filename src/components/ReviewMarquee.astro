@@ -3,12 +3,12 @@ import reviews from '../data/reviews.json';
 const mask = (n = '') => {
   const t = n.trim();
   if (!t) return '고객';
-  if (/O|○|\*/.test(t.slice(1))) return t.replace(/\*/g, 'O');
-  return t[0] + 'OO';
+  return t[0].toUpperCase() + 'OO';
 };
 const items = reviews.map(r => ({ who: mask(r.author) + '님', text: r.text }));
 const half = Math.ceil(items.length / 2);
-const rows = items.length > 8 ? [items.slice(0, half), items.slice(half)] : [items];
+const fill = (a) => { let o = [...a]; while (a.length && o.length < 6) o = o.concat(a); return o; };
+const rows = (items.length > 8 ? [items.slice(0, half), items.slice(half)] : [items, [...items].reverse()]).map(fill);
 ---
 {items.length > 0 && (
   <div class="m-marquee" aria-label="고객 후기">
