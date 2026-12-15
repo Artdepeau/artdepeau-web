@@ -1,0 +1,22 @@
+---
+// Line drawing of the shop's black arched door (fanlight + panels), used as the brand ornament.
+const { cls = '', stroke = 'currentColor', w = 1, frame = false } = Astro.props;
+const spokes = [15, 37.5, 60, 82.5, 105, 127.5, 150];
+---
+<svg class={`arch ${cls}`} viewBox="0 0 200 320" fill="none" stroke={stroke} stroke-width={w} vector-effect="non-scaling-stroke" aria-hidden="true">
+  <path d="M10 320V100a90 90 0 0 1 180 0v220" />
+  <path d="M22 320V100a78 78 0 0 1 156 0v220" />
+  {!frame && <path d="M22 100h156" />}
+  {!frame && <path d="M60 100a40 40 0 0 1 80 0" />}
+  {!frame && spokes.map(a => {
+    const r = (a * Math.PI) / 180;
+    return <path d={`M${100 - 40 * Math.cos(r)} ${100 - 40 * Math.sin(r)}L${100 - 78 * Math.cos(r)} ${100 - 78 * Math.sin(r)}`} />;
+  })}
+  {!frame && <Fragment>
+  <rect x="36" y="118" width="128" height="88" />
+  <rect x="46" y="128" width="108" height="68" />
+  <rect x="36" y="222" width="128" height="84" />
+  <rect x="46" y="232" width="108" height="64" />
+  <circle cx="100" cy="264" r="9" />
+  </Fragment>}
+</svg>

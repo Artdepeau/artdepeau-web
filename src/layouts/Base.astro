@@ -2,7 +2,8 @@
 import site from '../data/site.json';
 import programs from '../data/programs.json';
 import '../styles/global.css';
-const { title, description = site.description, image = '/images/og.jpg', schema = [], path = Astro.url.pathname } = Astro.props;
+import '../styles/maison.css';
+const { title, description = site.description, image = '/images/og.jpg', schema = [], path = Astro.url.pathname, theme = 'ink' } = Astro.props;
 const fullTitle = title ? `${title} | 아르드뽀에스테틱` : '아르드뽀에스테틱 | 세종 나성동 피부관리 · 여드름 압출 전문';
 const canonical = new URL(path, site.url).href;
 const business = {
@@ -50,18 +51,19 @@ const nav = [
   <link rel="icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Serif+KR:wght@400;500&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script type="application/ld+json" set:html={JSON.stringify(business)} />
   {schema.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
-<body>
+<body class={`t-${theme}`}>
   <header class="hdr" data-hdr>
-    <a href="/" class="hdr-logo" aria-label="아르드뽀에스테틱 홈"><img src="/images/logo-white.png" alt="Art de Peau Esthétique" width="72" height="56" /></a>
+    <a href="/" class="hdr-logo" aria-label="아르드뽀에스테틱 홈"><img class="lg-w" src="/images/logo-white.png" alt="Art de Peau Esthétique" width="72" height="56" /><img class="lg-d" src="/images/logo-dark.png" alt="" width="72" height="56" /></a>
     <nav class="hdr-nav" aria-label="주 메뉴">
       {nav.map(([h, l]) => <a href={h}>{l}</a>)}
     </nav>
     <a class="btn btn-gold hdr-cta" href={`tel:${site.phone}`}>예약 문의</a>
+    <a class="hdr-rdv" href={`tel:${site.phone}`}>Rendez-vous <span>{site.phone}</span></a>
     <button class="hdr-burger" aria-label="메뉴 열기" data-burger><span></span><span></span></button>
   </header>
   <div class="mnav" data-mnav>
@@ -70,6 +72,7 @@ const nav = [
   </div>
   <main><slot /></main>
   <footer class="ftr">
+    <p class="ftr-mark" aria-hidden="true">Art de Peau</p>
     <div class="wrap ftr-grid">
       <div>
         <img src="/images/logo-gold.png" alt="Art de Peau Esthétique" width="110" height="85" loading="lazy" />
