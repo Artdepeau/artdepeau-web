@@ -3,7 +3,7 @@ import site from '../data/site.json';
 import programs from '../data/programs.json';
 import '../styles/global.css';
 import '../styles/maison.css';
-const { title, description = site.description, image = '/images/og.jpg', schema = [], path = Astro.url.pathname, theme = 'ink' } = Astro.props;
+const { title, description = site.description, image = '/images/og.jpg', schema = [], path = Astro.url.pathname, theme = 'paper' } = Astro.props;
 const fullTitle = title ? `${title} | 아르드뽀에스테틱` : '아르드뽀에스테틱 | 세종 나성동 피부관리 · 여드름 압출 전문';
 const canonical = new URL(path, site.url).href;
 const business = {
@@ -16,11 +16,12 @@ const business = {
   image: site.url + '/images/og.jpg',
   logo: site.url + '/images/logo-dark.png',
   telephone: site.phoneIntl,
+  contactPoint: { '@type': 'ContactPoint', telephone: site.phoneIntl, contactType: 'reservations', name: site.contactLabel, areaServed: 'KR', availableLanguage: 'Korean' },
   description: site.description,
   priceRange: '₩60,000–₩300,000',
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: site.address.region, streetAddress: site.address.street },
   openingHoursSpecification: site.hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.open, closes: h.close })),
-  founder: { '@type': 'Person', name: site.owner, jobTitle: '원장', description: `피부관리 경력 ${site.experienceYears}년 이상` },
+  founder: { '@type': 'Person', name: site.owner, jobTitle: site.ownerTitle, description: `피부관리 경력 ${site.experienceYears}년 이상` },
   hasMap: site.naverPlace,
   sameAs: [site.naverPlace, ...site.youtube.map(id => `https://www.youtube.com/watch?v=${id}`)],
   amenityFeature: site.amenities.map(a => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
@@ -81,7 +82,7 @@ const nav = [
       <div>
         <h3>Visit</h3>
         <p>{site.address.full}<br />({site.address.landmark})</p>
-        <p><a href={`tel:${site.phone}`}>{site.phone}</a></p>
+        <p>문의 · {site.contactLabel}<br /><a href={`tel:${site.phone}`}>{site.phone}</a></p>
       </div>
       <div>
         <h3>Hours</h3>
@@ -94,7 +95,7 @@ const nav = [
       </div>
     </div>
     <div class="wrap ftr-bot">
-      <p>상호 {site.name} · 대표 {site.owner} · 사업자등록번호 {site.bizNo}</p>
+      <p>상호 {site.name} · {site.ownerTitle} {site.owner} · 사업자등록번호 {site.bizNo}</p>
       <p>© {new Date().getFullYear()} Art de Peau Esthétique. All rights reserved.</p>
     </div>
   </footer>

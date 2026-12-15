@@ -137,6 +137,7 @@ const telSpaced = site.phone.replaceAll('-', ' ');
       <p class="m-label">Rendez-vous</p>
       <h2 class="m-h2">오늘, 피부에게 쉼을 선물하세요</h2>
       <a class="m-tel" href={`tel:${site.phone}`}>{telSpaced}</a>
+      <p class="m-contact">문의 · {site.contactLabel}</p>
       <div class="m-rdv-grid">
         <div><p class="m-label">Adresse</p><p>{site.address.full}<br />({site.address.landmark})</p></div>
         <div><p class="m-label">Horaires</p><p>평일 08:00–22:00 · 토 08:00–20:00<br />{site.hoursNote}</p></div>
