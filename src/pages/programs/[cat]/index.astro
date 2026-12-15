@@ -10,7 +10,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: site.url }, { '@type': 'ListItem', position: 2, name: '관리 프로그램', item: site.url + '/programs' }, { '@type': 'ListItem', position: 3, name: c.name, item: `${site.url}/programs/${c.slug}` }] },
 ];
 ---
-<Base title={`세종 ${c.name}`} description={`${c.intro} 세종 나성동 아르드뽀에스테틱 ${c.name} ${c.programs.length}가지 프로그램과 가격 안내.`} schema={schema} path={`/programs/${c.slug}`}>
+<Base title={`세종 ${c.name}`} description={`${c.intro} 세종 나성동 아르드뽀에스테틱 ${c.name} ${c.programs.length}가지 프로그램과 가격 안내.`} image={`/images/og-${c.img}.jpg`} imageAlt={c.name} schema={schema} path={`/programs/${c.slug}`}>
   <section class="phero"><Img name={c.img} alt="" eager /><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/programs">Programs</a> / {c.en}</p><h1>{c.name}</h1><p>{c.intro}</p><p class="muted" style="color:#b5ada3">이런 분께 — {c.for}</p></div></section>
   <section>
     <div class="wrap">
