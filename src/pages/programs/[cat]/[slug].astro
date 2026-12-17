@@ -7,7 +7,7 @@ export function getStaticPaths() {
   return programs.flatMap(c => c.programs.map(p => ({ params: { cat: c.slug, slug: p.slug }, props: { c, p } })));
 }
 const { c, p } = Astro.props;
-const keyWords = ['압출','앰플','SONO','아쿠아필','MTS','노블젝션','하이푸','필링','모공','진단','유산균','블랙헤드'];
+const keyWords = ['피지 정리','앰플','SONO','아쿠아필','MTS','노블젝션','하이푸','필링','모공','진단','유산균','블랙헤드'];
 const isKey = s => keyWords.some(k => s.t.includes(k)) && !s.t.includes('진정 팩');
 const others = c.programs.filter(x => x.slug !== p.slug);
 const schema = [

@@ -4,7 +4,7 @@ import programs from '../data/programs.json';
 import '../styles/global.css';
 import '../styles/maison.css';
 const { title, description = site.description, image = '/images/og-door.jpg', imageAlt = '아르드뽀에스테틱 블랙 아치 입구', type = 'website', schema = [], path = Astro.url.pathname, theme = 'paper' } = Astro.props;
-const fullTitle = title ? `${title} | 아르드뽀에스테틱` : '아르드뽀에스테틱 | 세종 나성동 피부관리 · 여드름 압출 전문';
+const fullTitle = title ? `${title} | 아르드뽀에스테틱` : '아르드뽀에스테틱 | 세종 나성동 피부관리 · 여드름·트러블 케어';
 const canonical = new URL(path, site.url).href;
 const business = {
   '@context': 'https://schema.org',
@@ -24,8 +24,8 @@ const business = {
   founder: { '@type': 'Person', name: site.owner, jobTitle: site.ownerTitle, description: `피부관리 경력 ${site.experienceYears}년 이상` },
   hasMap: site.naverPlace,
   areaServed: [{ '@type': 'City', name: '세종특별자치시' }, '나성동', '대전', '공주', '청주'],
-  knowsAbout: ['여드름 압출','트러블 케어','홍조 관리','수분 관리','모공 관리','하이푸 리프팅','MTS','스킨부스터','유산균 관리','알라딘필'],
-  keywords: '세종 피부관리, 세종 여드름관리, 나성동 피부관리, 세종 에스테틱, 세종 하이푸, 세종 모공관리, 세종 홍조관리, 여드름 압출',
+  knowsAbout: ['트러블 피지 정리','트러블 케어','홍조 관리','수분 관리','모공 관리','하이푸 리프팅','MTS','스킨부스터','유산균 관리','알라딘필'],
+  keywords: '세종 피부관리, 세종 여드름관리, 나성동 피부관리, 세종 에스테틱, 세종 하이푸, 세종 모공관리, 세종 홍조관리, 여드름 피지 정리',
   paymentAccepted: '현금, 카드',
   currenciesAccepted: 'KRW',
   sameAs: [site.naverPlace, ...site.youtube.map(id => `https://www.youtube.com/watch?v=${id}`)],
@@ -52,7 +52,7 @@ const nav = [
   <meta name="naver-site-verification" content={site.naverSiteVerification} />
   <meta name="theme-color" content="#121212" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="keywords" content="세종 피부관리, 세종 여드름, 나성동 피부관리, 세종 에스테틱, 여드름 압출, 세종 하이푸, 세종 모공, 세종 홍조, 아르드뽀에스테틱" />
+  <meta name="keywords" content="세종 피부관리, 세종 여드름, 나성동 피부관리, 세종 에스테틱, 여드름 피지 정리, 세종 하이푸, 세종 모공, 세종 홍조, 아르드뽀에스테틱" />
   <meta name="author" content={site.name} />
   <meta name="geo.region" content="KR-50" />
   <meta name="geo.placename" content="세종특별자치시 나성동" />
