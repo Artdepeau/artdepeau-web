@@ -51,6 +51,12 @@ sources:        # 4~6개, 실제로 확인한 자료만
 - 객체 중심 정물, AI 티 나지 않게: "Editorial still life photograph, 35mm film look, soft natural window light, … warm ivory/paper tones, subtle grain, real product photography, no people, no hands, no text, no logos", 16:9.
 - 상표·로고·사람 얼굴 없음. 결과물을 직접 보고 어색하면 다시 생성.
 
+## 표지 이미지 은행 (미리 만든 표지, cover 값으로 바로 사용)
+- tip-bank-sleep: 침대 옆 트레이, 캐모마일 차, 수면 안대 → 수면·스트레스 주제 (미사용)
+- tip-bank-acids: 투명·호박색 유리병 세 개와 유리 접시 → 각질 제거 성분(AHA·BHA·PHA) 주제 (미사용)
+- tip-bank-barrier: 크림 튜브와 접시 위 장벽 크림 → 피부 장벽·세라마이드 주제 (미사용)
+- tip-bank-makeup: 퍼프·브러시·클렌징 오일 트레이 → 메이크업·클렌징 주제 (미사용)
+
 ## 다음 주제 후보 (발행하면 지우고, 새 주제를 추가)
 - 여드름 자국: 붉은 자국과 갈색 자국(염증 후 홍반·색소침착)의 차이
 - 손으로 짜면 안 되는 이유: 염증 확산과 흉터
