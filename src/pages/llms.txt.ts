@@ -1,5 +1,6 @@
 import site from '../data/site.json';
 import programs from '../data/programs.json';
+import { getTips } from '../lib/tips';
 export function GET() {
   const L = [];
   L.push(`# ${site.name} (${site.nameEn})`, '', `> ${site.description}`, '');
@@ -11,6 +12,7 @@ export function GET() {
     for (const p of c.programs) L.push(`- [${p.name}](${site.url}/programs/${c.slug}/${p.slug}): ${p.desc}. 효과: ${p.effects.join(', ')}. 시간 ${p.time}. 비용 ${p.priceText}.`);
     L.push('');
   }
-  L.push('## 페이지', `- [가격표](${site.url}/price)`, `- [오시는 길](${site.url}/visit)`, `- [환불 규정](${site.url}/refund)`);
+  L.push('## 피부관리팁 (Journal)', ...getTips().map(t => `- [${t.title}](${site.url}/tips/${t.slug}): ${t.description}`), '');
+  L.push('## 페이지', `- [피부관리팁](${site.url}/tips)`, `- [가격표](${site.url}/price)`, `- [오시는 길](${site.url}/visit)`, `- [환불 규정](${site.url}/refund)`);
   return new Response(L.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

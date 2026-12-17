@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import site from '../../data/site.json';
+import { getTips, fmtDate } from '../../lib/tips';
+const tips = getTips();
+const [lead, ...rest] = tips;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Blog', '@id': site.url + '/tips#blog', name: `${site.name} 피부관리팁`, url: site.url + '/tips', inLanguage: 'ko-KR', publisher: { '@id': site.url + '/#business' },
+    blogPost: tips.map(t => ({ '@type': 'BlogPosting', headline: t.title, url: `${site.url}/tips/${t.slug}`, datePublished: `${t.date}T09:00:00+09:00`, image: `${site.url}/images/og-${t.cover}.jpg` })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: site.url }, { '@type': 'ListItem', position: 2, name: '피부관리팁', item: `${site.url}/tips` }] },
+];
+---
+<Base title="피부관리팁 · 여드름 · 세안법 · 홈케어" description="청소년 여드름, 성인 여드름, 여드름 피부 세안법과 보습까지. 피부과학 연구와 가이드라인을 바탕으로 정리한 아르드뽀에스테틱의 피부관리 저널입니다." path="/tips" image={lead ? `/images/og-${lead.cover}.jpg` : undefined} schema={schema} theme="paper">
+  <div class="m-wrap tips-head">
+    <p class="crumb tp-crumb"><a href="/">Home</a> / Journal</p>
+    <p class="m-label">Journal</p>
+    <h1 class="tp-title">피부관리팁</h1>
+    <p class="tp-desc">여드름이 생기는 이유부터 세안·보습 습관까지. 피부과학 연구와 가이드라인을 근거로, 매번 출처와 함께 정리합니다.</p>
+  </div>
+  {lead && (
+    <div class="m-wrap">
+      <a class="tip-lead" href={`/tips/${lead.slug}`}>
+        <Img name={lead.cover} alt={lead.coverAlt} eager sizes="(max-width:900px) 100vw, 60vw" />
+        <div><span class="tip-cat">{lead.category}</span><h2>{lead.title}</h2><p>{lead.description}</p><time datetime={lead.date}>{fmtDate(lead.date)}{lead.readMins && ` · ${lead.readMins}분 읽기`}</time></div>
+      </a>
+    </div>
+  )}
+  <div class="m-wrap tips-list">
+    <div class="tips-grid">{rest.map(t => (
+      <a class="tip-card" href={`/tips/${t.slug}`}><Img name={t.cover} alt={t.coverAlt} sizes="(max-width:800px) 100vw, 33vw" /><span class="tip-cat">{t.category}</span><h3>{t.title}</h3><p>{t.description}</p><time datetime={t.date}>{fmtDate(t.date)}</time></a>
+    ))}</div>
+  </div>
+</Base>

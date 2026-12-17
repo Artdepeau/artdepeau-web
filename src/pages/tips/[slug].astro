@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import site from '../../data/site.json';
+import { getTips, fmtDate } from '../../lib/tips';
+export function getStaticPaths() {
+  const all = getTips();
+  return all.map(t => ({ params: { slug: t.slug }, props: { t, related: all.filter(x => x.slug !== t.slug).slice(0, 3) } }));
+}
+const { t, related } = Astro.props;
+const url = `${site.url}/tips/${t.slug}`;
+const toc = t.headings.filter(h => h.depth === 2);
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': url + '#article', mainEntityOfPage: url, url,
+    headline: t.title, description: t.description, inLanguage: 'ko-KR', articleSection: t.category,
+    image: [`${site.url}/images/og-${t.cover}.jpg`, `${site.url}/images/${t.cover}-1600.webp`],
+    datePublished: `${t.date}T09:00:00+09:00`, dateModified: `${t.updated ?? t.date}T09:00:00+09:00`,
+    author: { '@type': 'Organization', name: `${site.name} 편집팀`, url: site.url + '/about' },
+    publisher: { '@id': site.url + '/#business' }, isPartOf: { '@id': site.url + '/#website' },
+    keywords: (t.keywords ?? []).join(', '),
+    citation: t.sources.map(s => ({ '@type': 'CreativeWork', name: s.text, ...(s.url ? { url: s.url } : {}) })),
+  },
+  ...(t.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: site.url }, { '@type': 'ListItem', position: 2, name: '피부관리팁', item: `${site.url}/tips` }, { '@type': 'ListItem', position: 3, name: t.title, item: url }] },
+];
+---
+<Base title={t.title} description={t.description} path={`/tips/${t.slug}`} image={`/images/og-${t.cover}.jpg`} imageAlt={t.coverAlt} type="article" schema={schema} theme="paper">
+  <article class="tp">
+    <header class="m-wrap tp-head">
+      <p class="crumb tp-crumb"><a href="/">Home</a> / <a href="/tips">피부관리팁</a></p>
+      <p class="m-label">Journal · {t.category}</p>
+      <h1 class="tp-title">{t.title}</h1>
+      <p class="tp-desc">{t.description}</p>
+      <p class="tp-meta"><time datetime={t.date}>{fmtDate(t.date)}</time>{t.updated && t.updated !== t.date && <span>수정 {fmtDate(t.updated)}</span>}{t.readMins && <span>{t.readMins}분 읽기</span>}<span>{site.name} 편집팀</span></p>
+    </header>
+    <figure class="tp-cover"><Img name={t.cover} alt={t.coverAlt} eager sizes="(max-width:1100px) 100vw, 1100px" /></figure>
+    <div class="m-wrap tp-grid">
+      {toc.length > 2 && <nav class="tp-toc" aria-label="목차"><p class="m-label">Contents</p><ol>{toc.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>}
+      <div class="tp-body">
+        <div class="prose"><t.Content /></div>
+        {t.faq?.length ? (
+          <div class="tp-faq" aria-labelledby="faq">
+            <h2 id="faq">자주 묻는 질문</h2>
+            {t.faq.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </div>
+        ) : null}
+        <div class="tp-src" aria-labelledby="sources">
+          <h2 id="sources">참고한 자료</h2>
+          <ol>{t.sources.map((s, i) => <li id={`src-${i + 1}`}>{s.text}{s.url && <> <a href={s.url} rel="noopener nofollow" target="_blank">{s.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></>}</li>)}</ol>
+        </div>
+        <p class="tp-note">이 글은 피부 관리에 관한 일반 정보이며, 의학적 진단이나 진료를 대신하지 않습니다. 염증성 병변이 넓게 퍼지거나 통증·결절·흉터가 생긴다면 피부과 전문의와 상담하세요.</p>
+        <aside class="tp-cta">
+          <p class="m-label">Art de Peau</p>
+          <p class="tp-cta-h">피부 상태가 궁금하다면, 먼저 상담부터.</p>
+          <p>세종 나성동 아르드뽀에스테틱에서 {site.ownerTitle}이 직접 피부 상태를 살피고 홈케어 습관까지 함께 이야기합니다.</p>
+          <div class="m-links"><a class="m-link" href="/programs">관리 프로그램 보기</a><a class="m-link" href={`tel:${site.phone}`}>예약 문의 <span>{site.phone}</span></a></div>
+        </aside>
+      </div>
+    </div>
+    {related.length > 0 && (
+      <div class="m-wrap tp-related">
+        <p class="m-label">More Journal</p>
+        <div class="tips-grid">{related.map(r => (
+          <a class="tip-card" href={`/tips/${r.slug}`}><Img name={r.cover} alt="" sizes="(max-width:800px) 100vw, 33vw" /><span class="tip-cat">{r.category}</span><h3>{r.title}</h3><time datetime={r.date}>{fmtDate(r.date)}</time></a>
+        ))}</div>
+      </div>
+    )}
+  </article>
+</Base>
