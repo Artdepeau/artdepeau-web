@@ -470,12 +470,10 @@ h3,.m-principles h3,.step h3,.pillar h3,.gloss dt{font-weight:500;letter-spacing
 .tip-card{display:block;overflow:hidden}
 .tip-card:hover img,.tip-lead:hover img{transform:scale(1.03)}
 .tip-cat{display:block;font-family:var(--label);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--champ);margin-top:18px}
-.tip-card h3{font-family:var(--kdisplay);font-weight:400;font-size:20px;line-height:1.45;letter-spacing:-.03em;margin:10px 0 8px}
-.tip-card p{font-size:14.5px;line-height:1.75;color:#5d574f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tip-card h3,.tip-lead h2{font-family:var(--kdisplay);font-weight:400;font-size:clamp(20px,1.7vw,23px);line-height:1.45;letter-spacing:-.03em;margin:10px 0 8px}
+.tip-card p,.tip-lead p{font-size:14.5px;line-height:1.75;color:#5d574f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tip-card time,.tip-lead time{display:block;font-family:var(--label);font-size:12px;letter-spacing:.06em;color:#8b8378;margin-top:12px}
 .tip-lead{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,60px);align-items:end;margin-top:clamp(40px,5vw,60px);padding-bottom:clamp(40px,5vw,60px);border-bottom:1px solid var(--rule)}
 .tip-lead>img{aspect-ratio:16/10}
-.tip-lead h2{font-family:var(--kdisplay);font-weight:300;font-size:clamp(26px,2.8vw,38px);line-height:1.35;letter-spacing:-.04em;margin:14px 0 14px}
-.tip-lead p{color:#5d574f;line-height:1.8}
 @media(max-width:900px){.tips-grid{grid-template-columns:1fr 1fr}.tip-lead{grid-template-columns:1fr}}
 @media(max-width:600px){.tips-grid{grid-template-columns:1fr}}

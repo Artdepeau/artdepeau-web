@@ -6,6 +6,7 @@ export default defineConfig({
   integrations: [sitemap()],
   build: { format: 'directory' },
   redirects: {
+    '/tips/acne-diet': '/tips',
     '/programs/hydration': '/programs/acne-trouble',
     '/programs/premium': '/programs/acne-trouble',
     '/programs/hydration/custom-member': '/programs/acne-trouble/custom-member',

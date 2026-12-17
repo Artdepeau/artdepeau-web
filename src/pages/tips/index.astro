@@ -28,7 +28,7 @@ const schema = [
   )}
   <div class="m-wrap tips-list">
     <div class="tips-grid">{rest.map(t => (
-      <a class="tip-card" href={`/tips/${t.slug}`}><Img name={t.cover} alt={t.coverAlt} sizes="(max-width:800px) 100vw, 33vw" /><span class="tip-cat">{t.category}</span><h3>{t.title}</h3><p>{t.description}</p><time datetime={t.date}>{fmtDate(t.date)}</time></a>
+      <a class="tip-card" href={`/tips/${t.slug}`}><Img name={t.cover} alt={t.coverAlt} sizes="(max-width:800px) 100vw, 33vw" /><span class="tip-cat">{t.category}</span><h3>{t.title}</h3><p>{t.description}</p><time datetime={t.date}>{fmtDate(t.date)}{t.readMins && ` · ${t.readMins}분 읽기`}</time></a>
     ))}</div>
   </div>
 </Base>
