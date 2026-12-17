@@ -5,7 +5,7 @@ export function GET() {
   const date = new Date('2026-12-15T00:00:00+09:00').toUTCString();
   const items = [
     { t: '아르드뽀에스테틱 소개', u: '/about', d: site.description },
-    { t: '관리 프로그램 전체', u: '/programs', d: '여드름 트러블·수분 물광·프리미엄 특수 케어 14가지 프로그램' },
+    { t: '관리 프로그램 전체', u: '/programs', d: '여드름 트러블 케어 8가지 프로그램' },
     { t: '가격 안내', u: '/price', d: '전 프로그램 관리 시간과 비용' },
     { t: '오시는 길 · 영업시간', u: '/visit', d: `${site.address.full}. 평일 10:00–22:00, 토 08:30–16:00` },
     ...programs.flatMap(c => [{ t: `세종 ${c.name}`, u: `/programs/${c.slug}`, d: c.intro }, ...c.programs.map(p => ({ t: `${p.name} – ${c.name}`, u: `/programs/${c.slug}/${p.slug}`, d: `${p.desc}. ${p.effects.join(', ')}. ${p.time}, ${p.priceText}.` }))]),
