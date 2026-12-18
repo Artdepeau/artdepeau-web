@@ -5,7 +5,7 @@ export interface Faq { q: string; a: string }
 export interface Source { text: string; url?: string }
 export interface TipData {
   title: string; description: string; date: string; updated?: string; category: string;
-  keywords?: string[]; cover: string; coverAlt: string; readMins?: number; order?: number;
+  keywords?: string[]; cover: string; coverAlt: string; order?: number;
   faq?: Faq[]; sources: Source[];
 }
 export interface Tip extends TipData { slug: string; Content: any; headings: { depth: number; slug: string; text: string }[] }

@@ -22,13 +22,13 @@ const schema = [
     <div class="m-wrap">
       <a class="tip-lead" href={`/tips/${lead.slug}`}>
         <Img name={lead.cover} alt={lead.coverAlt} eager sizes="(max-width:900px) 100vw, 60vw" />
-        <div><span class="tip-cat">{lead.category}</span><h2>{lead.title}</h2><p>{lead.description}</p><time datetime={lead.date}>{fmtDate(lead.date)}{lead.readMins && ` · ${lead.readMins}분 읽기`}</time></div>
+        <div><span class="tip-cat">{lead.category}</span><h2>{lead.title}</h2><p>{lead.description}</p><time datetime={lead.date}>{fmtDate(lead.date)}</time></div>
       </a>
     </div>
   )}
   <div class="m-wrap tips-list">
     <div class="tips-grid">{rest.map(t => (
-      <a class="tip-card" href={`/tips/${t.slug}`}><Img name={t.cover} alt={t.coverAlt} sizes="(max-width:800px) 100vw, 33vw" /><span class="tip-cat">{t.category}</span><h3>{t.title}</h3><p>{t.description}</p><time datetime={t.date}>{fmtDate(t.date)}{t.readMins && ` · ${t.readMins}분 읽기`}</time></a>
+      <a class="tip-card" href={`/tips/${t.slug}`}><Img name={t.cover} alt={t.coverAlt} sizes="(max-width:800px) 100vw, 33vw" /><span class="tip-cat">{t.category}</span><h3>{t.title}</h3><p>{t.description}</p><time datetime={t.date}>{fmtDate(t.date)}</time></a>
     ))}</div>
   </div>
 </Base>
