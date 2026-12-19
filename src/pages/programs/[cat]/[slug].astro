@@ -55,7 +55,7 @@ const schema = [
       <div class="wrap">
         <p class="eyebrow">More in {c.en}</p>
         <h2 class="sec">함께 보면 좋은 관리</h2>
-        <div class="plist">{others.map(o => <a class="prow" href={`/programs/${c.slug}/${o.slug}`}><h3>{o.name}</h3><span class="d">{o.desc}</span><span class="t">{o.time}</span><span class="p">{o.priceText}</span><span class="ar">→</span></a>)}</div>
+        <div class="plist">{others.map(o => <a class="prow" href={`/programs/${c.slug}/${o.slug}`}><h3>{o.name}</h3><span class="d">{o.desc}</span><span class="t">{o.time}</span><span class="p" set:html={o.priceText.replace(/ \((.+)\)$/, '<small>($1)</small>')} /><span class="ar">→</span></a>)}</div>
       </div>
     </section>
   )}

@@ -18,7 +18,7 @@ const schema = [
         {c.programs.map(p => (
           <a class="prow" href={`/programs/${c.slug}/${p.slug}`}>
             <h3>{p.name}{p.member && <span class="badge">연회원</span>}</h3>
-            <span class="d">{p.desc}</span><span class="t">{p.time}</span><span class="p">{p.priceText}</span><span class="ar">→</span>
+            <span class="d">{p.desc}</span><span class="t">{p.time}</span><span class="p" set:html={p.priceText.replace(/ \((.+)\)$/, '<small>($1)</small>')} /><span class="ar">→</span>
           </a>
         ))}
       </div>
