@@ -21,7 +21,13 @@ const business = {
   priceRange: '₩60,000–₩300,000',
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: site.address.region, streetAddress: site.address.street },
   openingHoursSpecification: site.hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.open, closes: h.close })),
-  founder: { '@type': 'Person', name: site.owner, jobTitle: site.ownerTitle, description: `피부관리 경력 ${site.experienceYears}년 이상` },
+  founder: { '@id': site.url + '/about#owner' },
+  employee: { '@id': site.url + '/about#owner' },
+  slogan: site.tagline,
+  taxID: site.bizNo,
+  knowsLanguage: 'ko',
+  potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: `tel:${site.phoneIntl}`, actionPlatform: ['http://schema.org/MobileWebPlatform'] }, result: { '@type': 'Reservation', name: '피부관리 예약' } },
+  subjectOf: { '@id': site.url + '/faq#faq' },
   hasMap: site.naverPlace,
   areaServed: [{ '@type': 'City', name: '세종특별자치시' }, '나성동', '대전', '공주', '청주'],
   knowsAbout: ['트러블 피지 정리','트러블 케어','모공 관리','유산균 관리','엑소좀 관리','1:1 맞춤 피부관리'],
@@ -31,6 +37,12 @@ const business = {
   sameAs: [site.naverPlace, ...site.youtube.map(id => `https://www.youtube.com/watch?v=${id}`)],
   amenityFeature: site.amenities.map(a => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
   hasOfferCatalog: { '@type': 'OfferCatalog', name: '관리 프로그램', itemListElement: programs.map(c => ({ '@type': 'OfferCatalog', name: c.name, itemListElement: c.programs.map(p => ({ '@type': 'Offer', url: `${site.url}/programs/${c.slug}/${p.slug}`, ...(p.price ? { price: p.price, priceCurrency: 'KRW' } : {}), itemOffered: { '@type': 'Service', name: p.name, description: p.desc } })) })) },
+};
+const owner = {
+  '@context': 'https://schema.org', '@type': 'Person', '@id': site.url + '/about#owner', name: site.owner, jobTitle: site.ownerTitle,
+  description: `${site.name} ${site.ownerTitle}. 피부관리 경력 ${site.experienceYears}년 이상, 여드름·트러블·모공 관리를 직접 진행합니다.`,
+  worksFor: { '@id': site.url + '/#business' }, url: site.url + '/about',
+  knowsAbout: ['여드름 관리', '트러블 피부 관리', '피지 정리', '모공 관리', '피부 장벽 관리'],
 };
 const website = {
   '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', url: site.url,
@@ -58,6 +70,7 @@ const nav = [
   <meta name="geo.placename" content="세종특별자치시 나성동" />
   <meta name="format-detection" content="telephone=yes" />
   <link rel="alternate" hreflang="ko-KR" href={canonical} />
+  <link rel="alternate" type="text/plain" title="LLM 요약 (llms.txt)" href="/llms.txt" />
   <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/favicon.png" />
@@ -82,6 +95,7 @@ const nav = [
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script type="application/ld+json" set:html={JSON.stringify(business)} />
   <script type="application/ld+json" set:html={JSON.stringify(website)} />
+  <script type="application/ld+json" set:html={JSON.stringify(owner)} />
   {schema.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 </head>
 <body class={`t-${theme}`}>
@@ -118,7 +132,7 @@ const nav = [
       </div>
       <div>
         <h3>Info</h3>
-        <p><a href={site.naverPlace} rel="noopener" target="_blank">네이버 플레이스</a><br /><a href="/refund">환불 규정</a><br /><a href="/privacy">개인정보처리방침</a></p>
+        <p><a href={site.naverPlace} rel="noopener" target="_blank">네이버 플레이스</a><br /><a href="/faq">자주 묻는 질문</a><br /><a href="/refund">환불 규정</a><br /><a href="/privacy">개인정보처리방침</a></p>
       </div>
     </div>
     <div class="wrap ftr-bot">

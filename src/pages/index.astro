@@ -122,6 +122,7 @@ const telSpaced = site.phone.replaceAll('-', ' ');
       <div>
         <h2 class="m-h2 rv">자주 묻는 질문</h2>
         <div class="m-faq rv">{faq.map((f, i) => <details><summary><span>{String(i + 1).padStart(2, '0')}</span>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        <a class="m-link rv" href="/faq" style="margin-top:28px">질문 전체 보기</a>
       </div>
     </div>
   </section>
