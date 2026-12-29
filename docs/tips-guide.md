@@ -62,7 +62,7 @@ sources:        # 4~6개, 실제로 확인한 자료만
 - tip-bank-blackheads-filaments: 클레이 마스크 유리병, 나무 스패출러, 황동 돋보기 → 블랙헤드와 피지 필라멘트 주제 (사용함: blackheads-sebaceous-filaments)
 - tip-bank-body-acne: 말아 둔 흰 수건, 무지 바디워시 펌프병, 천연 해면 → 등·가슴 여드름 주제 (사용함: body-acne)
 - tip-bank-winter-dry-skin: 겨울 창가의 리치 크림 유리 용기와 아이보리 니트 → 겨울철 건조 관리 주제 (사용함: winter-dry-skin)
-- tip-bank-men-shaving: 검은 석판 위 흰 수건, 면도기, 쉐이빙 브러시와 거품 그릇 → 남성 여드름과 면도 습관 주제 (미사용)
+- tip-bank-men-shaving: 검은 석판 위 흰 수건, 면도기, 쉐이빙 브러시와 거품 그릇 → 남성 여드름과 면도 습관 주제 (사용함: men-acne-shaving)
 - tip-bank-large-pores: 트래버틴 위의 무지 반투명 세럼 병 → 모공이 넓어 보이는 이유 주제 (사용함: enlarged-pores)
 - tip-bank-after-sebum-care: 유리 볼에 담긴 진정 젤 마스크, 알로에 잎, 화장솜 → 피지 정리 후 홈케어: 진정과 보습 주제 (사용함: after-sebum-care)
 - tip-bank-pillow-hygiene: 새로 빤 흰 베갯잇·수건 더미와 말리는 메이크업 브러시 → 베개·수건·브러시 위생 주제 (사용함: pillow-towel-brush-hygiene)
@@ -72,7 +72,6 @@ sources:        # 4~6개, 실제로 확인한 자료만
 - 마스크·헬멧·휴대폰: 마찰로 생기는 트러블
 - 생리 주기별 피부 변화와 홈케어
 - 여름철 피지·땀 관리
-- 남성 여드름과 면도 습관
 - 내 피부 타입 알기: 지성·건성·복합성·민감성
 - 수면과 피부 장벽
 - 스트레스와 여드름
@@ -113,3 +112,4 @@ sources:        # 4~6개, 실제로 확인한 자료만
 - 팔·허벅지 오돌토돌한 닭살 피부(모공각화증)와 보습
 - 세탁 세제·섬유유연제와 예민한 피부: 헹굼과 향료
 - 찬 바람 맞은 뒤 달아오르는 볼: 겨울철 온도 차와 붉은기 관리
+- 얼굴 솜털 면도(페이스 쉐이빙), 트러블 피부가 알아 둘 점
